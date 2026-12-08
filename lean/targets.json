@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-074310-6177-BoyerWellHuedConjecture2",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the following equivalence true for every finite simple graph $G$ with $\\alpha(G)>0$ and every integer $k\\ge 1$?\n\n1. The graph $G$ is connected and well-hued, has sequence $(\\alpha(G),2\\alpha(G),\\ldots,k\\alpha(G))$, and has chromatic number $k$.\n2. The graph $G$ is a spanning subgraph of the complete $k$-partite graph $K_{\\alpha(G),\\ldots,\\alpha(G)}$, with each part of size $\\alpha(G)$. For every $u\\in V(G)$, the graph induced by $V(G)\\setminus N_G[u]$ contains no independent set of size $\\alpha(G)$.",
+          "title": "Boyer, Kuenzel, Lyle and Pellico Conjecture 2 on well-hued graphs and balanced multipartite hosts",
+          "value": "The conjecture asks whether a balanced multipartite partition and the condition outside each closed neighborhood characterize connected well-hued graphs with a sequence advancing by the independence number."
+        },
+        "zh": {
+          "statement": "对于每个满足 $\\alpha(G)>0$ 的有限简单图 $G$ 和每个整数 $k\\ge 1$，下列两个条件是否等价？\n\n1. 图 $G$ 连通且良着色，序列为 $(\\alpha(G),2\\alpha(G),\\ldots,k\\alpha(G))$，色数为 $k$。\n2. 图 $G$ 是完全 $k$ 部图 $K_{\\alpha(G),\\ldots,\\alpha(G)}$ 的生成子图，每部恰有 $\\alpha(G)$ 个顶点。对每个 $u\\in V(G)$，由 $V(G)\\setminus N_G[u]$ 诱导的子图都没有大小为 $\\alpha(G)$ 的独立集。",
+          "title": "Boyer、Kuenzel、Lyle 与 Pellico 猜想 2：良着色图与均衡多部宿主图",
+          "value": "猜想问，均衡多部划分和每个闭邻域外的条件，能否刻画序列以独立数为公差的连通良着色图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Boyer",
+          "Kirsti Kuenzel",
+          "Jeremy Lyle",
+          "Ryan Pellico"
+        ],
+        "locator": "arXiv:2506.04993v1, §3, Conjecture 2, printed p. 10. Definitions in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "Boyer, Kuenzel, Lyle and Pellico state the characterization with independence number two and sequence ending at 2k in Theorem 4 and pose its generalization in Conjecture 2. Goddard, Kuenzel and Melville classify well-hued rook graphs in Theorem 10. Their Lemma 6 gives the unequal orders of maximal induced bipartite subgraphs at K₃ □ K₃. The fixed TrureTuring declaration BoyerKuenzelLylePellicoConjectureTwoRefutation.result uses that graph to refute the reverse implication. Its graph and certificates supply the disproof for positive independence number.",
+        "revision": "8c9daabc52014444a4897195d34bf1961c3d8ec7",
+        "sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681"
+      },
+      "state": "preparing",
+      "target_digest": "b39df10c6af935407d523270129560515c280d7f5bf40637df4d1bc9b898116c"
+    }
+  }
 }
