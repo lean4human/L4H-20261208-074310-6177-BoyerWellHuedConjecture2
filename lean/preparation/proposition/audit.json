@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph convention is excluded. Both k=1 and independence number one are included.",
+      "clause": "domain",
+      "conclusion": "The two conditions are equivalent under these domain assumptions.",
+      "definitions": "SimpleGraph is symmetric and loopless. indepNum is the maximum independent-set cardinality.",
+      "dependencies": "Mathlib.Combinatorics.SimpleGraph.Prod supplies the graph and independence number.",
+      "hypotheses": "The positive graph order convention is explicit as positive indepNum. The sequence and chromatic parameter use positive k.",
+      "nonvacuity": "The one-vertex graph and the 3×3 rook graph both satisfy the domain.",
+      "quantifiers": "Every finite simple graph of positive independence number and every positive k. Finite graphs can be numbered in Type with decidable equality.",
+      "scope_and_credit": "Conjecture 2, §3, p. 10, arXiv:2506.04993v1, Boyer, Kuenzel, Lyle and Pellico.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 and alpha=1 are included. For k=1 the graph is edgeless.",
+      "clause": "left",
+      "conclusion": "Connectedness, well-huedness, sequence and exact chromatic number are all represented.",
+      "definitions": "Connected is graph connectedness. HasChromaticNumber asserts existence of a Fin k coloring and excludes each smaller color count.",
+      "dependencies": "Mathlib SimpleGraph.Connected and Coloring with the private definitions.",
+      "hypotheses": "Connectedness is placed on the left side of the iff as in the printed conjecture.",
+      "nonvacuity": "The complete graph on k vertices satisfies the left side.",
+      "quantifiers": "For each graph and parameter the four properties are required together.",
+      "scope_and_credit": "The source states the full biconditional. Theorem 4 gives the preceding independence-number-two setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When alpha=1 the condition requires every other vertex adjacent to u.",
+      "clause": "independence-neighborhood",
+      "conclusion": "No independent set of size alpha(G) occurs in the induced graph outside N_G[u].",
+      "definitions": "Outside the closed neighborhood means distinct from u and nonadjacent to u. indepNum is the maximum independent-set size.",
+      "dependencies": "Mathlib IsIndepSet and indepNum, Finset cardinality.",
+      "hypotheses": "The sets and adjacency are taken in the same finite graph.",
+      "nonvacuity": "An independent triple outside a closed neighborhood of the rook graph would yield an independent quadruple after adding u, impossible.",
+      "quantifiers": "For each u every finite subset I of the actual independence-number size is tested.",
+      "scope_and_credit": "Conjecture 2 prints the overline on K_alpha, confirmed by the version-specific HTML TeX annotation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When S=V the extension test is vacuous. An omitted isolated vertex can always be added.",
+      "clause": "maximal-colorability",
+      "conclusion": "By hereditary colorability, a colorable strict superset gives a colorable one-vertex extension. The test is equivalent to inclusion-maximality.",
+      "definitions": "A full-domain function V → Fin j is required to be proper only for edges of G[S].",
+      "dependencies": "Finset.insert and the private InducedColorable definition.",
+      "hypotheses": "All uses of maximality have j≥1, so any induced coloring can extend as an arbitrary function on the other vertices.",
+      "nonvacuity": "Finite graphs admit maximal j-colorable induced subsets for every positive j.",
+      "quantifiers": "Each S and one-vertex extension may choose its own coloring.",
+      "scope_and_credit": "Matches the p. 1 definition of maximal colorable subgraph and both translations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For j at least the chromatic number the entire vertex set is the unique maximal set.",
+      "clause": "well-hued",
+      "conclusion": "All maximal sets have common order for each j.",
+      "definitions": "Equal Finset.card expresses equal order.",
+      "dependencies": "MaximalInducedColorable and finite cardinality.",
+      "hypotheses": "Both sets must satisfy maximality at the same j in the same graph.",
+      "nonvacuity": "Complete graphs are well-hued. Rook-graph maximal bipartite orders five and six violate the predicate.",
+      "quantifiers": "Every positive j and every pair of inclusion-maximal j-colorable sets.",
+      "scope_and_credit": "The p. 1 definition is precisely the equality of orders. Goddard, Kuenzel and Melville (2022) Lemma 6 supplies the relevant counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the condition is well-coveredness. Higher j beyond k stabilize.",
+      "clause": "sequence",
+      "conclusion": "The common order is j times alpha(G). At j=k the order of the whole graph is k alpha(G).",
+      "definitions": "The sequence terms are common orders.",
+      "dependencies": "MaximalInducedColorable and indepNum.",
+      "hypotheses": "WellHued and exact chromatic number k are separate conjuncts.",
+      "nonvacuity": "The complete graph on k vertices has sequence 1,2,…,k.",
+      "quantifiers": "Every j from one through k and every maximal set at j.",
+      "scope_and_credit": "The arithmetic sequence displayed in Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the graph is edgeless. For alpha=1 all parts are singletons.",
+      "clause": "balanced-host",
+      "conclusion": "The partition expresses the balanced host condition.",
+      "definitions": "A spanning subgraph of a complete multipartite graph is exactly a graph admitting the independent-part partition. Cross-part edges may be absent.",
+      "dependencies": "Mathlib IsIndepSet, disjointness and Fin k.",
+      "hypotheses": "Positive alpha and k make all k parts nonempty.",
+      "nonvacuity": "The 3×3 rook graph partitions into three independent triples indexed by (i+j) mod 3.",
+      "quantifiers": "One partition into k parts of equal specified size, pairwise disjoint and covering all vertices.",
+      "scope_and_credit": "Conjecture 2 generalizes Theorem 4’s parts of size two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive independence number excludes the degenerate empty graph.",
+      "clause": "closed-neighborhood",
+      "conclusion": "The right side is the conjunction of these predicates inside the full iff.",
+      "definitions": "The closed-neighborhood complement induced graph is free of an independent alpha(G)-set.",
+      "dependencies": "The private right-side predicates and their definitional correspondence to the fixed upstream RightSide.",
+      "hypotheses": "The right uses the actual independence number of G.",
+      "nonvacuity": "Rook-graph right-side certificates hold at k=3 and the left fails at j=2.",
+      "quantifiers": "Every vertex is tested. Both right-side conditions must hold.",
+      "scope_and_credit": "Goddard, Kuenzel and Melville (2022) Lemma 6 and Theorem 10 classify the relevant rook graphs. TrureTuring formalizes the counterexample to the reverse implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "03f2ba5490e9b9cf119cba76f9d16ffd07251cdf34e7fb371add22fbd5c051bb",
+  "repository": "lean4human/L4H-20261208-074310-6177-BoyerWellHuedConjecture2",
+  "reviewer_operation": "site-review-2bCODAkT-RrE_2V3TW5_5gNSwytcDfkVP2FErjctUMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight source and Lean anchors cover the whole frozen proposition and definitions. The English and Chinese statements align with Conjecture 2 and the definitions on p. 1, including the full biconditional, positive parameters, maximality, independence number, chromatic number, sequence and the forbidden independent set outside each closed neighborhood. The explicit positive independence number excludes the degenerate empty graph. The fixed rook graph satisfies that domain. Same-paper questions have distinct scopes as documented in the related-problems inventory and catalog comparison. The proposer names, date, prior rook-graph results and fixed formal counterexample are supported by their exact source locations.",
+  "source_digest": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681",
+  "target_id": "proposition"
+}

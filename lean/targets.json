@@ -24,6 +24,30 @@
           "value": "猜想问，均衡多部划分和每个闭邻域外的条件，能否刻画序列以独立数为公差的连通良着色图。"
         }
       },
+      "review": {
+        "boundary_cases": "The positive graph-order convention is explicit. k=1 and alpha=1 are included. At j≥chi(G) the only maximal set is the whole vertex set.",
+        "correspondence": {
+          "conclusion": "A biconditional between connected well-hued graphs with the specified sequence and chromatic number, and the balanced multipartite spanning-host and closed-neighborhood conditions.",
+          "correspondence": "For positive j an induced coloring extends to the full vertex type. Heredity of colorability identifies one-vertex maximality with strict-superset maximality. The partition, independent-set cardinality and closed-neighborhood exclusion are encoded directly. Both translations agree.",
+          "definitions": "Independence number is maximum independent-set size. Well-hued means uniform order of inclusion-maximal induced j-colorable sets for every positive j. The sequence records their orders and chromatic number is the least color count.",
+          "hypotheses": "Finite simple graph of positive independence number and positive k. Connectedness and chromatic number k are conjuncts of the left condition. The host consists of k independent parts of actual size alpha(G) covering all vertices.",
+          "reviewer": "site-review-2bCODAkT-RrE_2V3TW5_5gNSwytcDfkVP2FErjctUMM",
+          "scope": "General conjecture with arbitrary positive independence number. Theorem 4 covers the alpha=2 setting. Problem 1 concerns a distinct sequence and intermediate order band, and the first-gap and simultaneous-complement questions concern different properties.",
+          "source_statement": "Boyer, Kuenzel, Lyle and Pellico, Well-hued graphs with first difference two, arXiv:2506.04993v1, §3, Conjecture 2, printed p. 10, with the definitions on p. 1. HTML anchor Thmconjecture2 confirms the overline on the forbidden complete graph."
+        },
+        "dependencies": "The target imports Mathlib.Combinatorics.SimpleGraph.Prod. TrureTuring revision 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8 gives result : ¬ claim at lines 146–158. Its rook graph meets the frozen target’s positive independence hypothesis. Verify.lean independently checks definitional equality of both sides under that hypothesis, the exact disproof and standard axioms.",
+        "domains": "V is finite with decidable equality, G is a SimpleGraph, k and j are natural numbers with the specified positive bounds. Every nonempty finite simple graph admits this representation.",
+        "evidence": {
+          "audit_sha256": "14963115bc0360927422c1db22f2b4e0a412f3c4bce15f7dea8be15484b53e72",
+          "owner_pull_request": 1,
+          "proposal_sha256": "03f2ba5490e9b9cf119cba76f9d16ffd07251cdf34e7fb371add22fbd5c051bb"
+        },
+        "nonvacuity": "Positive-order complete graphs satisfy both sides at their chromatic number. The rook graph at k=3 satisfies the right-side conditions and violates uniform maximal induced 2-colorable order.",
+        "preparer": "site-publication-8c9daabc52014444a4897195d34bf1961c3d8ec7",
+        "reviewer": "site-review-2bCODAkT-RrE_2V3TW5_5gNSwytcDfkVP2FErjctUMM",
+        "source_sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681",
+        "target_digest": "b39df10c6af935407d523270129560515c280d7f5bf40637df4d1bc9b898116c"
+      },
       "source": {
         "authors": [
           "Geoffrey Boyer",
@@ -37,7 +61,7 @@
         "revision": "8c9daabc52014444a4897195d34bf1961c3d8ec7",
         "sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b39df10c6af935407d523270129560515c280d7f5bf40637df4d1bc9b898116c"
     }
   }
