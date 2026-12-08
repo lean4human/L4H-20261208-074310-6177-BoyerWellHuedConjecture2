@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following equivalence true for every finite simple graph $G$ with $\\alpha(G)>0$ and every integer $k\\ge 1$?",
+      "id": "domain",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    0 < k → 0 < G.indepNum →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. The graph $G$ is connected and well-hued, has sequence $(\\alpha(G),2\\alpha(G),\\ldots,k\\alpha(G))$, and has chromatic number $k$.",
+      "id": "left",
+      "lean_fragment": "G.Connected ∧ WellHued G ∧ HasSequence G k ∧ HasChromaticNumber G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\alpha(G)$ for the maximum size of an independent set of $G$, and $N_G[u]$ for $u$ together with its neighbors.",
+      "id": "independence-neighborhood",
+      "lean_fragment": "∀ u, ¬ ∃ I : Finset V,\n    I.card = G.indepNum ∧ G.IsIndepSet (I : Set V) ∧\n      ∀ x, x ∈ I → x ≠ u ∧ ¬ G.Adj u x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a vertex set $S\\subseteq V(G)$, call $S$ maximal for induced $j$-colorability when $G[S]$ admits a proper coloring with at most $j$ colors and no strict superset has this property. Each superset may choose its own coloring.",
+      "id": "maximal-colorability",
+      "lean_fragment": "InducedColorable G j S ∧ ∀ x, x ∉ S → ¬ InducedColorable G j (insert x S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is well-hued if, for every $j\\ge 1$, all such maximal sets have the same size.",
+      "id": "well-hued",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → ∀ S T : Finset V,\n    MaximalInducedColorable G j S → MaximalInducedColorable G j T → S.card = T.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence in the first condition requires that size to be $j\\alpha(G)$ for each $1\\le j\\le k$.",
+      "id": "sequence",
+      "lean_fragment": "∀ j : ℕ, 1 ≤ j → j ≤ k → ∀ S : Finset V,\n    MaximalInducedColorable G j S → S.card = j * G.indepNum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The graph $G$ is a spanning subgraph of the complete $k$-partite graph $K_{\\alpha(G),\\ldots,\\alpha(G)}$, with each part of size $\\alpha(G)$.",
+      "id": "balanced-host",
+      "lean_fragment": "∃ parts : Fin k → Finset V,\n    (∀ i, (parts i).card = G.indepNum) ∧\n    (∀ i, G.IsIndepSet (parts i : Set V)) ∧\n    (∀ i j, i ≠ j → Disjoint (parts i) (parts j)) ∧\n    (∀ v, ∃ i, v ∈ parts i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $u\\in V(G)$, the graph induced by $V(G)\\setminus N_G[u]$ contains no independent set of size $\\alpha(G)$.",
+      "id": "closed-neighborhood",
+      "lean_fragment": "BalancedMultipartiteSpanningSubgraph G k ∧ ClosedNeighborhoodComplementCondition G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c9daabc52014444a4897195d34bf1961c3d8ec7",
+  "reading": {
+    "en": {
+      "contribution": "The full equivalence is preserved. The 3×3 rook graph has independence number three and satisfies the two right-side conditions. Its maximal induced bipartite sets of orders five and six refute the reverse implication.",
+      "credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico proposed Conjecture 2 in arXiv:2506.04993v1, §3, p. 10 (2025). Wayne Goddard, Kirsti Kuenzel and Eileen Melville (2022), Lemma 6 and Theorem 10, give the relevant rook-graph result. The fixed TrureTuring module connects that example to Conjecture 2 and formalizes its refutation.",
+      "motivation": "Theorem 4 characterizes the independence-number-two case. Conjecture 2 asks whether the corresponding balanced multipartite and closed-neighborhood conditions characterize the sequence advancing by an arbitrary positive independence number.",
+      "statement": "Is the following equivalence true for every finite simple graph $G$ with $\\alpha(G)>0$ and every integer $k\\ge 1$?\n\n1. The graph $G$ is connected and well-hued, has sequence $(\\alpha(G),2\\alpha(G),\\ldots,k\\alpha(G))$, and has chromatic number $k$.\n2. The graph $G$ is a spanning subgraph of the complete $k$-partite graph $K_{\\alpha(G),\\ldots,\\alpha(G)}$, with each part of size $\\alpha(G)$. For every $u\\in V(G)$, the graph induced by $V(G)\\setminus N_G[u]$ contains no independent set of size $\\alpha(G)$.",
+      "title": "Boyer, Kuenzel, Lyle and Pellico Conjecture 2 on well-hued graphs and balanced multipartite hosts"
+    },
+    "zh": {
+      "contribution": "冻结命题保留双向等价。3×3 车图的独立数为三，满足右侧两个条件，其极大二色可着色诱导子图有五和六两种阶数，否证反向蕴含。",
+      "credit": "Geoffrey Boyer、Kirsti Kuenzel、Jeremy Lyle 与 Ryan Pellico 在 arXiv:2506.04993v1（2025）第 3 节第 10 页提出猜想 2。Wayne Goddard、Kirsti Kuenzel 与 Eileen Melville（2022）的引理 6 和定理 10 给出有关车图的结果。固定 TrureTuring 模块将此反例用于猜想并形式化否证。",
+      "motivation": "原文定理 4 刻画独立数为二的情形。猜想 2 问均衡多部划分和闭邻域外的条件能否推广到以任意正独立数为公差的序列。",
+      "statement": "对于每个满足 $\\alpha(G)>0$ 的有限简单图 $G$ 和每个整数 $k\\ge 1$，下列两个条件是否等价？\n\n1. 图 $G$ 连通且良着色，序列为 $(\\alpha(G),2\\alpha(G),\\ldots,k\\alpha(G))$，色数为 $k$。\n2. 图 $G$ 是完全 $k$ 部图 $K_{\\alpha(G),\\ldots,\\alpha(G)}$ 的生成子图，每部恰有 $\\alpha(G)$ 个顶点。对每个 $u\\in V(G)$，由 $V(G)\\setminus N_G[u]$ 诱导的子图都没有大小为 $\\alpha(G)$ 的独立集。",
+      "title": "Boyer、Kuenzel、Lyle 与 Pellico 猜想 2：良着色图与均衡多部宿主图"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-074310-6177-BoyerWellHuedConjecture2",
+  "review_scope": {
+    "boundary_cases": "The positive graph-order convention is explicit. k=1 and alpha=1 are included. At j≥chi(G) the only maximal set is the whole vertex set.",
+    "correspondence": {
+      "conclusion": "A biconditional between connected well-hued graphs with the specified sequence and chromatic number, and the balanced multipartite spanning-host and closed-neighborhood conditions.",
+      "correspondence": "For positive j an induced coloring extends to the full vertex type. Heredity of colorability identifies one-vertex maximality with strict-superset maximality. The partition, independent-set cardinality and closed-neighborhood exclusion are encoded directly. Both translations agree.",
+      "definitions": "Independence number is maximum independent-set size. Well-hued means uniform order of inclusion-maximal induced j-colorable sets for every positive j. The sequence records their orders and chromatic number is the least color count.",
+      "hypotheses": "Finite simple graph of positive independence number and positive k. Connectedness and chromatic number k are conjuncts of the left condition. The host consists of k independent parts of actual size alpha(G) covering all vertices.",
+      "reviewer": "site-review-2bCODAkT-RrE_2V3TW5_5gNSwytcDfkVP2FErjctUMM",
+      "scope": "General conjecture with arbitrary positive independence number. Theorem 4 covers the alpha=2 setting. Problem 1 concerns a distinct sequence and intermediate order band, and the first-gap and simultaneous-complement questions concern different properties.",
+      "source_statement": "Boyer, Kuenzel, Lyle and Pellico, Well-hued graphs with first difference two, arXiv:2506.04993v1, §3, Conjecture 2, printed p. 10, with the definitions on p. 1. HTML anchor Thmconjecture2 confirms the overline on the forbidden complete graph."
+    },
+    "dependencies": "The target imports Mathlib.Combinatorics.SimpleGraph.Prod. TrureTuring revision 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8 gives result : ¬ claim at lines 146–158. Its rook graph meets the frozen target’s positive independence hypothesis. Verify.lean independently checks definitional equality of both sides under that hypothesis, the exact disproof and standard axioms.",
+    "domains": "V is finite with decidable equality, G is a SimpleGraph, k and j are natural numbers with the specified positive bounds. Every nonempty finite simple graph admits this representation.",
+    "nonvacuity": "Positive-order complete graphs satisfy both sides at their chromatic number. The rook graph at k=3 satisfies the right-side conditions and violates uniform maximal induced 2-colorable order.",
+    "preparer": "site-publication-8c9daabc52014444a4897195d34bf1961c3d8ec7",
+    "reviewer": "site-review-2bCODAkT-RrE_2V3TW5_5gNSwytcDfkVP2FErjctUMM",
+    "source_sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681",
+    "target_digest": "b39df10c6af935407d523270129560515c280d7f5bf40637df4d1bc9b898116c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Boyer",
+      "Kirsti Kuenzel",
+      "Jeremy Lyle",
+      "Ryan Pellico"
+    ],
+    "locator": "arXiv:2506.04993v1, §3, Conjecture 2, printed p. 10. Definitions in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "Boyer, Kuenzel, Lyle and Pellico state the characterization with independence number two and sequence ending at 2k in Theorem 4 and pose its generalization in Conjecture 2. Goddard, Kuenzel and Melville classify well-hued rook graphs in Theorem 10. Their Lemma 6 gives the unequal orders of maximal induced bipartite subgraphs at K₃ □ K₃. The fixed TrureTuring declaration BoyerKuenzelLylePellicoConjectureTwoRefutation.result uses that graph to refute the reverse implication. Its graph and certificates supply the disproof for positive independence number.",
+    "revision": "8c9daabc52014444a4897195d34bf1961c3d8ec7",
+    "sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681"
+  },
+  "source_digest": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681",
+  "sources": {
+    "README.md": {
+      "sha256": "50fb7c3d28571427e8875f44db952533ceb13d3bb736b7a4d33e8faa9a8ee681"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Prod\n\nopen SimpleGraph\n\nprivate def InducedColorable {V : Type*} (G : SimpleGraph V) (j : ℕ)\n    (S : Finset V) : Prop :=\n  ∃ c : V → Fin j, ∀ u ∈ S, ∀ v ∈ S, G.Adj u v → c u ≠ c v\n\nprivate def MaximalInducedColorable {V : Type*} [DecidableEq V]\n    (G : SimpleGraph V) (j : ℕ) (S : Finset V) : Prop :=\n  InducedColorable G j S ∧ ∀ x, x ∉ S → ¬ InducedColorable G j (insert x S)\n\nprivate def WellHued {V : Type*} [DecidableEq V] (G : SimpleGraph V) : Prop :=\n  ∀ j : ℕ, 1 ≤ j → ∀ S T : Finset V,\n    MaximalInducedColorable G j S → MaximalInducedColorable G j T → S.card = T.card\n\nprivate def HasSequence {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∀ j : ℕ, 1 ≤ j → j ≤ k → ∀ S : Finset V,\n    MaximalInducedColorable G j S → S.card = j * G.indepNum\n\nprivate def HasChromaticNumber {V : Type*} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  Nonempty (G.Coloring (Fin k)) ∧ ∀ j : ℕ, j < k → ¬ Nonempty (G.Coloring (Fin j))\n\nprivate def BalancedMultipartiteSpanningSubgraph {V : Type*} [Finite V]\n    (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ parts : Fin k → Finset V,\n    (∀ i, (parts i).card = G.indepNum) ∧\n    (∀ i, G.IsIndepSet (parts i : Set V)) ∧\n    (∀ i j, i ≠ j → Disjoint (parts i) (parts j)) ∧\n    (∀ v, ∃ i, v ∈ parts i)\n\nprivate def ClosedNeighborhoodComplementCondition {V : Type*} [Finite V]\n    (G : SimpleGraph V) : Prop :=\n  ∀ u, ¬ ∃ I : Finset V,\n    I.card = G.indepNum ∧ G.IsIndepSet (I : Set V) ∧\n      ∀ x, x ∈ I → x ≠ u ∧ ¬ G.Adj u x\n\n/-- Boyer, Kuenzel, Lyle and Pellico, arXiv:2506.04993v1, §3, Conjecture 2.\nThe independence number is arbitrary and positive. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) (k : ℕ),\n    0 < k → 0 < G.indepNum →\n      (G.Connected ∧ WellHued G ∧ HasSequence G k ∧ HasChromaticNumber G k ↔\n        BalancedMultipartiteSpanningSubgraph G k ∧ ClosedNeighborhoodComplementCondition G)\n",
+    "state": "preparing",
+    "target_digest": "b39df10c6af935407d523270129560515c280d7f5bf40637df4d1bc9b898116c"
+  },
+  "target_id": "proposition"
+}
